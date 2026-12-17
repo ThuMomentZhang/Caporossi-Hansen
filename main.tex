@@ -1,0 +1,830 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ecc}{\operatorname{ecc}}
+
+\theoremstyle{plain}
+\newtheorem*{thmenv}{Theorem}
+\newtheorem*{lemmenv}{Lemma}
+
+\title{A Proof of the Caporossi--Hansen Radius Conjecture}
+\author{Mengmeng Zhang$^{1}$ \quad Yibo Cao$^{2}$ \quad Zixian Xiang$^{3}$}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\small
+$^{1}$ Qiuzhen College, Tsinghua University, Beijing 100084, China\\
+$^{2}$ Department of Chemical Engineering, Tsinghua University, Beijing 100084, China\\
+$^{3}$ School of Life Sciences, Peking University, Beijing 100871, China
+\end{center}
+
+\begin{abstract}
+Let $R(G)=\sum_{uv\in E(G)}(d_ud_v)^{-1/2}$ be the Randi\'c index and $r(G)$ the radius of a finite connected simple graph $G$. Caporossi and Hansen conjectured that $R(G)\ge r(G)$ for every such graph except the even-order paths $P_{2j}$ ($j\ge2$), for which $R(P_{2j})=r(P_{2j})+\sqrt2-\tfrac32<r(P_{2j})$. We prove this conjecture. Assuming a minimal counterexample $G$, we show that $G$ consists of a bridgeless core $C$ together with pendant paths of length at most two, at most one of which has length two, and that every vertex of $C$ has degree at least three. Setting $k=|V(C)|$, $M=\Delta(C)$ and $D=M+1$, an identity of the form $2R(G)=k-I+J$ is established, where $I=\sum_{uv\in E(C)}(d_u^{-1/2}-d_v^{-1/2})^2$ and $J>0$. Deleting core edges gives $I<\min\{16D/27,\,2(\sqrt D-\sqrt3)^2\}$, while deleting terminal vertices gives $I>M-5$; the two bounds exclude all but finitely many values of $M$, and the remaining values are excluded by a finite check. The argument uses four published results as axioms (the tree case, the case $\Delta\le4$, the Yang--Lu diameter bound and the Bollob\'as--Erd\H{o}s bound); all other steps are proved in the paper.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Randi\'c index; graph radius; graph diameter; minimal counterexample; extremal graph theory.
+
+\noindent\textbf{2020 Mathematics Subject Classification:} 05C09, 05C12, 05C35.
+
+\bigskip
+
+\begin{thmenv}
+Let $G$ be a finite, simple, connected, undirected graph with $|V(G)|\ge 1$. Write
+\[
+R(G)=\sum_{uv\in E(G)}\frac{1}{\sqrt{d_ud_v}},\qquad
+r(G)=\min_{v\in V(G)}\max_{u\in V(G)}\dist_G(v,u),
+\]
+where $d_v$ is the degree of $v$. Then
+\[
+R(G)\ge r(G),
+\]
+with the sole exception of the even-order paths $P_{2j}$ $(j\ge2)$, for which $R(P_{2j})=r(P_{2j})+\sqrt2-\tfrac32<r(P_{2j})$.
+\end{thmenv}
+
+\section*{1. Notation}
+
+\begin{itemize}\itemsep2pt
+\item $G$: a graph; $n=|V(G)|$, $m=|E(G)|$, $d_v=d_G(v)$, $\Delta=\Delta(G)=\max_v d_v$. The graph distance is denoted by $\dist_G$, the eccentricity by $\ecc_G(x)=\max_{u\in V(G)}\dist_G(x,u)$, and the radius by $r(G)=\min_x\ecc_G(x)$.
+\item A \emph{bridge} is an edge whose deletion disconnects the graph; the set of all bridges is denoted by $\mathcal B$.
+\item For $X\subseteq V(G)$, $G[X]$ is the induced subgraph, and $d_X(v)$ is the degree of $v$ in $G[X]$; $\dist_X$ and $\ecc_X$ refer to the graph $G[X]$.
+\item If $F$ and $H$ are two subgraphs that meet only in the vertex $v$, i.e.\ $V(F)\cap V(H)=\{v\}$, then $F\cup H$ denotes their union; $d_F(v)$ and $d_H(v)$ are the degrees of $v$ in the two parts.
+\item For an edge $e=uv$ write $w_e=w_{uv}=1/\sqrt{d_ud_v}$; thus $R(G)=\sum_{e\in E(G)}w_e$.
+\item $P_j$ denotes the path on $j$ vertices.
+\end{itemize}
+
+\section*{2. Cited published results}
+
+\noindent\textbf{(K1) (the tree case).} If $T$ is a tree with $|V(T)|\ge2$ that is not an even-order path, then $R(T)\ge r(T)$. (Deng--Tang--Zhang [2].)
+
+\smallskip
+\noindent\textbf{(K2) (the case $\Delta\le4$).} If $G$ is connected, $\Delta(G)\le4$ and $G$ is not an even-order path, then $R(G)\ge r(G)$. (Cygan, Pilipczuk, \v{S}krekovski [3].)
+
+\smallskip
+\noindent\textbf{(K3) (Yang--Lu).} If $G$ is connected and $|V(G)|\ge2$, then
+\[
+R(G)-\frac{D(G)}{2}\ \ge\ \sqrt2-1,
+\]
+where $D(G)$ is the diameter; equality holds if and only if $G$ is a path on at least three vertices. (Yang, Lu [4].)
+
+\smallskip
+\noindent\textbf{(K4) (Bollob\'as--Erd\H{o}s star bound).} If $G$ is connected and $|V(G)|=N\ge1$, then $R(G)\ge\sqrt{N-1}$. (Bollob\'as--Erd\H{o}s [5].)
+
+\section*{3. Structure of a minimal counterexample}
+
+\subsection*{3.1 Setting and basic facts}
+
+Suppose the theorem is false, and choose a counterexample $G$ for which $(|V(G)|,|E(G)|)$ is lexicographically least. Then
+\begin{equation}
+R(G)<r(G),\tag{3.1}
+\end{equation}
+and $G$ is connected, simple, and not an even-order path.
+
+\medskip
+\noindent\textbf{Fact 3.1.1.} $G$ is not a tree.
+
+\begin{proof}
+By (3.1), $|V(G)|\neq1$ (if $|V(G)|=1$ then $R(G)=r(G)=0$), so $|V(G)|\ge2$. If $G$ were a tree, then $G$ is not an even-order path and (K1) gives $R(G)\ge r(G)$, contradicting (3.1).
+\end{proof}
+
+\noindent\textbf{Fact 3.1.2.} $\Delta(G)\ge5$.
+
+\begin{proof}
+Otherwise $\Delta(G)\le4$, and (K2) together with ``$G$ is not an even-order path'' gives $R(G)\ge r(G)$, contradicting (3.1).
+\end{proof}
+
+\noindent\textbf{Fact 3.1.3 (form of edge minimality).} Let $e\in E(G)$ be a non-bridge. Then $G-e$ is not an even-order path, and
+\begin{equation}
+R(G-e)>R(G).\tag{3.2}
+\end{equation}
+
+\begin{proof}
+If $G-e$ were an even-order path, then $\Delta(G)\le3$, contradicting Fact 3.1.2. Hence $G-e$ is not an even-order path. The graph $G-e$ is connected, has the same number of vertices and fewer edges, so the minimality of $G$ gives $R(G-e)\ge r(G-e)$. Deleting an edge does not decrease distances, hence $r(G-e)\ge r(G)$. Combining this with (3.1):
+$R(G-e)\ge r(G-e)\ge r(G)>R(G)$.
+\end{proof}
+
+\subsection*{3.2 The bridge-compression lemma}
+
+\medskip
+\noindent\textbf{Lemma 3.2.} \emph{Let $G$ be connected, let $ab$ be a bridge, and let $A,B$ be the connected components of $G-ab$ containing $a$ and $b$, respectively, with $|V(A)|,|V(B)|\ge2$. Put}
+\[
+h=\max_{y\in A}\dist_A(a,y)=\dist_A(a,v_h)\ge1,\qquad k=\max_{y\in B}\dist_B(b,y)\ge1,
+\]
+\emph{and suppose $h\le k$. Let $a=v_0,v_1,\dots,v_h$ be a shortest path in $A$ with endpoints $a$ and $v_h$, and let $G_0$ be the subgraph}
+\[
+V(G_0)=V(B)\cup\{v_0,\dots,v_h\},\qquad E(G_0)=E(B)\cup\{ab\}\cup\{v_0v_1,\dots,v_{h-1}v_h\}.
+\]
+\emph{Then}
+\begin{enumerate}
+\item[(i)] $r(G_0)=r(G)$;
+\item[(ii)] $R(G_0)\le R(G)$;
+\item[(iii)] \emph{if $A$ is not a path with endpoint $a$, then $|V(G_0)|<|V(G)|$.}
+\end{enumerate}
+
+\begin{proof}[Proof of (i)]
+Clearly the farthest vertex of $A$ from $b$ is at distance $1+h$.
+
+\begin{itemize}\itemsep2pt
+\item For $x\in B$: the farthest distance from $x$ to $A$ in $G$ is $\dist_B(x,b)+1+h$; in $G_0$ the set $A$ is replaced by the path, and the distance from $x$ to its farthest vertex $v_h$ is again $\dist_B(x,b)+1+h$. The distances from $x$ to vertices of $B$ are the same in both graphs. Hence $\ecc_{G_0}(x)=\ecc_G(x)$.
+\item For $y\in A$: $\dist_G(y,B)=\dist_A(y,a)+1+k\ge1+k$. On the other hand $\ecc_G(b)=\max\{k,\,1+h\}\le1+k$ (because $h\le k$). Hence every point of $A$ has eccentricity $\ge\ecc_G(b)\ge\min_{x\in B}\ecc_G(x)$, so $r(G)=\min_{x\in B}\ecc_G(x)$.
+\item For a path vertex $v_i$: $\ecc_{G_0}(v_i)=\max\{i+1+k,\ \max_j|i-j|\}=i+1+k\ge1+k\ge\ecc_{G_0}(b)=\max\{k,1+h\}$. Thus path vertices do not give a smaller eccentricity either, and $r(G_0)=\min_{x\in B}\ecc_{G_0}(x)$.
+\end{itemize}
+
+Hence the radii of the two graphs both equal $\min_{x\in B}\max\{\ecc_B(x),\,\dist_B(x,b)+1+h\}$.
+\end{proof}
+
+\begin{proof}[Proof of (ii)]
+Put $d=d_A(a)$, so $d_G(a)=d+1$; put $p=d_G(b)\ge2$, and let
+\[
+U=\sum_{uv\in E(A)}\frac1{\sqrt{d_G(u)d_G(v)}}.
+\]
+\textbf{An auxiliary graph.} Take the graph $A$ together with a path of length $t\ge2$ attached at $a$, say $a=w_0,w_1,\dots,w_t$, and denote the resulting graph by $\widehat A$.
+
+\begin{itemize}\itemsep2pt
+\item The edges inside $\widehat A$ contribute to the sum exactly as they do in $G$, namely $U$;
+\item since $A$ has a vertex at distance $h$ from $a$, the diameter satisfies $D(\widehat A)\ge t+h$;
+\item the contribution of the attached path is
+\[
+\frac{1}{\sqrt{2(d+1)}}+\frac{t-2}{2}+\frac{1}{\sqrt2}.
+\]
+\end{itemize}
+
+Applying (K3) to $\widehat A$ gives
+\[
+U+\frac{1}{\sqrt{2(d+1)}}+\frac{t-2}{2}+\frac1{\sqrt2}\ \ge\ \frac{t+h}{2}+\sqrt2-1.
+\]
+Eliminating $t$ yields
+\begin{equation}
+U\ \ge\ \frac h2+\frac1{\sqrt2}-\frac{1}{\sqrt{2(d+1)}}.\tag{3.3}
+\end{equation}
+
+\textbf{Comparing $R(G)$ and $R(G_0)$.} In $G_0$ the part $A$ becomes the path $v_0\ldots v_h$, whose internal edge-weight sum is
+\[
+\frac{h-1}{2}+\frac1{\sqrt2},
+\]
+and the bridge weight changes from $\frac1{\sqrt{(d+1)p}}$ to $\frac1{\sqrt{2p}}$; the part $B$ is unchanged. Hence
+\begin{equation}
+\begin{aligned}
+R(G)-R(G_0)
+&\ge U+\frac1{\sqrt{(d+1)p}}-\Bigl(\frac{h-1}2+\frac1{\sqrt2}\Bigr)-\frac1{\sqrt{2p}}\\
+&\ge \frac12-\frac1{\sqrt{2(d+1)}}+\frac1{\sqrt{(d+1)p}}-\frac1{\sqrt{2p}}\\
+&=\Bigl(\frac1{\sqrt2}-\frac1{\sqrt{d+1}}\Bigr)\Bigl(\frac1{\sqrt2}-\frac1{\sqrt p}\Bigr)\ \ge\ 0.
+\end{aligned}
+\tag{3.4}
+\end{equation}
+\end{proof}
+
+\begin{proof}[Proof of (iii)]
+If $|V(A)|=h+1$, then $A$ is a connected graph on $h+1$ vertices with a vertex $a$ at distance $h$ from the farthest point. A shortest $a$--$y$ path (where $\dist_A(a,y)=h$) has $h+1$ vertices and therefore covers $A$; it has no chords, so $A$ is a path with endpoint $a$, a contradiction. Hence $|V(A)|\ge h+2$, and therefore $|V(G_0)|=|V(B)|+h+1<|V(A)|+|V(B)|=|V(G)|$.
+\end{proof}
+
+From (i), (ii) and (3.1) we get
+\[
+R(G_0)\le R(G)<r(G)=r(G_0),
+\]
+i.e.\ $G_0$ is again a counterexample (in the application in \S3.3, $G_0$ contains a cycle and is therefore not an even-order path); if in addition $|V(G_0)|<|V(G)|$, this contradicts the minimality of $G$.
+
+\subsection*{3.3 The unique cyclic bridgeless component (the core)}
+
+\medskip
+\noindent\textbf{Lemma 3.3.} \emph{After deleting all bridges of $G$, exactly one connected component contains an edge. Denote it by $C$ (the \textbf{core}). Every cycle of $G$ lies in $C$.}
+
+\begin{proof}
+By Fact 3.1.1, $G$ contains a cycle, so after deleting all bridges at least one component contains an edge. If there were at least two, choose two of them, $C_1$ and $C_2$. Since $G$ is connected, there is a path joining them; take a bridge $ab$ on this path that separates $C_1$ from $C_2$, so that the two components of $G-ab$ are $A\ni a$ and $B\ni b$, containing $C_1$ and $C_2$, respectively. With the notation of Lemma 3.2, assume without loss of generality that $h\le k$. Both sides contain a cycle; since a shortest path has no chords, two vertices $v_i,v_j$ of the path are adjacent only if $|i-j|=1$. Hence $|V(A)|\ge h+2$ and, similarly, $|V(B)|\ge k+2$. Lemma 3.2 gives a counterexample $G_0$ with fewer vertices ($G_0$ contains $C_2$, hence it is not an even-order path), a contradiction.
+\end{proof}
+
+\medskip
+\noindent\textbf{Corollary 3.3.1.} (i) Every edge of $C$ is a non-bridge of $G$; (ii) every edge of $G$ having exactly one endpoint in $V(C)$ is a bridge of $G$; (iii) $G[V(C)]=C$; (iv) $\delta(C)\ge2$; (v) every edge of $G$ not in $C$ is a bridge.
+
+\begin{proof}
+\textbf{(i)} $C$ is a subgraph of $G-\mathcal B$, so $E(C)\cap\mathcal B=\varnothing$.
+
+\textbf{(ii)} $C$ is the component of $G-\mathcal B$ containing $x$. If $xy\in E(G-\mathcal B)$, then $x$ and $y$ lie in the same component of $G-\mathcal B$, i.e.\ $y\in V(C)$, contrary to $y\notin V(C)$. Hence $xy\notin E(G-\mathcal B)$, i.e.\ $xy\in\mathcal B$.
+
+\textbf{(iii)} Let $u,v\in V(C)$ and $uv\in E(G)$. Suppose $uv$ is a bridge. By (i), $uv\notin E(C)$; since $C$ is connected, there is a $u$--$v$ path in $C$, which avoids the edge $uv$, and thus is a $u$--$v$ path in $G-uv$, contradicting that $uv$ is a bridge. Hence $uv$ is not a bridge; and $u,v$ lie in the same component $C$ of $G-\mathcal B$, so $uv\in E(C)$. Therefore $E(G[V(C)])\subseteq E(C)$, and the reverse inclusion is obvious.
+
+\textbf{(iv)} Suppose $x\in V(C)$ has exactly one neighbour $y$ in $C$. Then $e=xy$ is a bridge of $C$ (its deletion isolates $x$). By (i), $e$ is not a bridge of $G$, so $G-e$ contains an $x$--$y$ path $q$. By (iii), $q$ cannot lie entirely in $G[V(C)]=C$ (otherwise $q\subseteq C-e$, contradicting that $e$ is a bridge of $C$). Walking along $q$, let $f_1=x_1y_1$ be the first edge leaving $V(C)$ ($x_1\in V(C)$, $y_1\notin V(C)$), and let $f_2=y_2x_2$ be the first subsequent edge returning to $V(C)$ ($y_2\notin V(C)$, $x_2\in V(C)$; such an edge exists because $q$ ends in $V(C)$). By (ii), $f_1$ and $f_2$ are bridges of $G$. The segment of $q$ between $y_1$ and $y_2$ (whose internal vertices all lie outside $V(C)$), together with $f_1,f_2$ and a path in $C$ joining $x_1$ to $x_2$ (the trivial path if $x_1=x_2$), forms a cycle containing the bridge $f_1$, a contradiction. Hence $\delta(C)\ge2$.
+
+\textbf{(v)} By Lemma 3.3, every cycle of $G$ lies in $C$; so an edge not in $C$ lies on no cycle and is therefore a bridge.
+\end{proof}
+
+\medskip
+\noindent\textbf{Corollary 3.3.2.}
+(i) $E\bigl(G[V(C)]\bigr)=E(C)$; in other words, no edge between two vertices of $C$ is removed.
+(ii) For all $x,y\in V(C)$: $\dist_G(x,y)=\dist_C(x,y)$.
+(iii) For all $x\in V(C)$: $\ecc_C(x)\le\ecc_G(x)$; hence $\ecc_G(x)\ge\rho:=r(C)$.
+
+\begin{proof}[Proof of (i)]
+Clearly $E\bigl(G[V(C)]\bigr)\supseteq E(C)$. For the other inclusion, take $uv\in E\bigl(G[V(C)]\bigr)$. Suppose $uv\notin E(C)$; then $uv$ is a bridge of $G$. But $C$ is connected, so $u$ and $v$ are joined in $C$, hence in $G-uv$, contradicting that $uv$ is a bridge. Therefore $E\bigl(G[V(C)]\bigr)\subseteq E(C)$, i.e.\ $E\bigl(G[V(C)]\bigr)=E(C)$.
+\end{proof}
+
+\begin{proof}[Proof of (ii)]
+Clearly $\dist_G\le\dist_C$. Let $p$ be a shortest $x$--$y$ path in $G$. We claim that $p$ contains no bridge of $G$. Suppose it contains a bridge $e$; then $x$ and $y$ lie in different components of $G-e$. But $e\notin E(C)$, so $C$ is a subgraph of $G-e$; since $C$ is connected, $x$ and $y$ lie in the same component of $G-e$, a contradiction. Hence $p$ contains no bridge, i.e.\ $p\subseteq G-\mathcal B$. By Lemma 3.3 the only component of $G-\mathcal B$ containing an edge is $C$, so $V(p)\subseteq V(C)$, and by (i) $E(p)\subseteq E(C)$; thus $p$ is a path in $C$ and $\dist_C(x,y)\le|p|=\dist_G(x,y)$. Therefore $\dist_G\ge\dist_C$, i.e.\ $\dist_G=\dist_C$.
+\end{proof}
+
+\begin{proof}[Proof of (iii)]
+\[
+\ecc_G(x)=\max_{u\in V(G)}\dist_G(x,u)\ge\max_{u\in V(C)}\dist_G(x,u)=\max_{u\in V(C)}\dist_C(x,u)=\ecc_C(x).
+\qedhere
+\]
+\end{proof}
+
+\subsection*{3.4 The gluing lemma}
+
+\medskip
+\noindent\textbf{Lemma 3.4.} \emph{Let $F$ and $H$ be connected, $V(F)\cap V(H)=\{v\}$, $a=d_F(v)\ge1$, $b=d_H(v)\ge1$. Then}
+\[
+R(F\cup H)-R(F)\ \ge\ \sqrt{a+b}-\sqrt a\ >\ 0.
+\]
+
+\begin{proof}
+In $F\cup H$, the weight of every edge $vu$ of $F$ through $v$ changes from $\frac1{\sqrt{a\,d_u}}$ to $\frac1{\sqrt{(a+b)d_u}}$, i.e.\ it is multiplied by $\sqrt{a/(a+b)}$. Hence the loss on the $F$ side is
+\[
+\Biggl(1-\sqrt{\frac{a}{a+b}}\Biggr)\sum_{u\in N_F(v)}\frac1{\sqrt{a\,d_F(u)}}
+\ \le\ \Biggl(1-\sqrt{\frac{a}{a+b}}\Biggr)\cdot a\cdot\frac1{\sqrt{a\cdot1}}
+=\sqrt a-\frac a{\sqrt{a+b}},
+\]
+where $N_F(v)$ is the neighbourhood of $v$ in $F$ (so $|N_F(v)|=a$).
+
+On the $H$ side, only the $b$ edges through $v$ are affected; each weight is multiplied by $\sqrt{b/(a+b)}$, and the remaining weights are unchanged. Let $A_{\mathrm{out}}$ be the sum of the weights of the edges of $H$ not through $v$, and $A_{\mathrm{in}}$ the sum of the weights of the edges through $v$ (all with respect to $H$). Then the contribution of $H$ in $F\cup H$ is
+\[
+A_{\mathrm{out}}+\sqrt{\frac b{a+b}}\,A_{\mathrm{in}}
+\ \ge\ \sqrt{\frac b{a+b}}\,(A_{\mathrm{out}}+A_{\mathrm{in}})
+=\sqrt{\frac b{a+b}}\,R(H).
+\]
+By (K4), $R(H)\ge\sqrt{|V(H)|-1}\ge\sqrt b$. Hence the contribution of $H$ is at least
+\[
+\sqrt{\tfrac b{a+b}}\cdot\sqrt b=\frac b{\sqrt{a+b}}.
+\]
+Altogether,
+\[
+R(F\cup H)-R(F)\ \ge\ \frac b{\sqrt{a+b}}-\Bigl(\sqrt a-\frac a{\sqrt{a+b}}\Bigr)=\sqrt{a+b}-\sqrt a>0.
+\]
+\end{proof}
+
+\subsection*{3.5 Every cut vertex separates at most two branches}
+
+\medskip
+\noindent\textbf{Lemma 3.5.} \emph{For every $v\in V(G)$, the graph $G-v$ has at most $2$ connected components.}
+
+\begin{proof}
+Suppose the contrary, and let $G-v$ have $s\ge3$ components $Q_1,\dots,Q_s$. Put $h_i=\max_{y\in Q_i}\dist_G(v,y)=\dist_G(v,z_i)$ and assume $h_1\ge h_2\ge\cdots\ge h_s$. Let $F=G-V(Q_s)$.
+
+\textbf{The radius is unchanged.} Deleting $Q_s$ does not change the distance between two vertices of $F$.
+
+\begin{itemize}\itemsep2pt
+\item For $x\in Q_i$ $(i<s)$, choose $z_1\in Q_1$ with $\dist_G(v,z_1)=h_1$. Then
+\[
+\ecc_G(x)=\max_{y\in G}\dist(x,y)=\max\Bigl\{\max_{y\in F}\dist(x,y),\ \max_{y\in Q_s}\dist(x,y)\Bigr\}=\max\{\ecc_F(x),\dist(x,v)+h_s\}.
+\]
+Furthermore,
+\[
+\dist(x,v)+h_s\le\dist(x,v)+h_1=\dist(x,z_1)\le\ecc_F(x)
+\]
+(here $z_1\in Q_1\subseteq F$, since $1<s$). Hence $\ecc_F(x)=\ecc_G(x)$.
+\item For $v$: $\ecc_F(v)=\max_{j<s}h_j=h_1=\ecc_G(v)$.
+\item For $x\in Q_s$:
+\[
+\ecc_G(x)\ge\dist(x,z_1)=\dist(x,v)+h_1>\ecc_G(v)\ge r(G),
+\]
+so $x$ is not a centre.
+\end{itemize}
+
+Therefore $r(F)=r(G)$.
+
+\textbf{The value of $R$ strictly decreases.} Let $H=G[V(Q_s)\cup\{v\}]$. Applying Lemma 3.4 to $F$ and $H$:
+\[
+R(G)-R(F)=R(F\cup H)-R(F)\ \ge\ \sqrt{a+b}-\sqrt a>0.
+\]
+
+\textbf{Deriving the contradiction.} The preceding discussion gives $R(F)<r(F)$. If $F$ is not an even-order path, then $F$ is a smaller counterexample, a contradiction. If $F$ is an even-order path, then necessarily $a=d_F(v)=2$, $F$ has at least $3$ vertices and its order is $\ge4$, and
+\[
+R(F)=r(F)-\Bigl(\frac32-\sqrt2\Bigr).
+\]
+By Lemma 3.4,
+\[
+R(G)-R(F)\ \ge\ \sqrt{a+b}-\sqrt a=\sqrt{2+b}-\sqrt2\ \ge\ \sqrt3-\sqrt2\ >\ \frac32-\sqrt2,
+\]
+so
+\[
+R(G)\ >\ R(F)+\Bigl(\frac32-\sqrt2\Bigr)=r(F)=r(G),
+\]
+a contradiction.
+\end{proof}
+
+\subsection*{3.6 Pendant paths have length at most 2, and at most one has length 2}
+
+Lemma 3.5 and Corollary 3.3.1 give the following description of $G$:
+
+\begin{itemize}\itemsep2pt
+\item $G-V(C)$ has no cycle, so it is a forest. Each of its connected components is joined to $C$ by exactly one edge: if a component were joined to $C$ by two edges, these two edges together with a path in $C$ would form a cycle, so they would not be bridges, a contradiction;
+\item if a component of $G-V(C)$ contained a vertex $w$ of degree $\ge3$ (in $G$), then $G-w$ would have at least three connected components, contradicting Lemma 3.5. Hence all vertices in a component have degree $\le2$ in $G$, i.e.\ the component is a path (a \textbf{pendant path});
+\item if two pendant paths were attached at the same core vertex $x$, then $G-x$ would have at least three connected components, a contradiction. Hence the attachment points are distinct;
+\item $G$ has at least one pendant path (see 3.7).
+\end{itemize}
+
+Let $\mathcal A$ be the set of all attachment points, and let $\ell_x\ge1$ be the number of edges of the pendant path attached at $x\in\mathcal A$.
+
+\medskip
+\noindent\textbf{Lemma 3.6.} \emph{(i) For every pendant path, $\ell_x\le2$; (ii) at most one pendant path satisfies $\ell_x=2$.}
+
+\begin{proof}[Proof of (i)]
+Suppose there is a pendant path $u_0u_1\dots u_t$ with endpoint $u_0$ and $t\ge3$. Let $G'=G-\{u_{t-1},u_t\}$.
+
+\textbf{Change of the radius.} Let $z$ be a centre of $G'$, and $r'=r(G')$. If $z\ne u_{t-2}$, let $z'$ be the neighbour of $z$ on a shortest path from $z$ to $u_{t-2}$; then $\dist(z',u_{t-2})=\dist(z,u_{t-2})-1\le r'-1$, so $\dist_G(z',u_t)\le r'+1$, and for every $w$ in $G'$ we have $\dist_G(z',w)\le r'+1$. If $z=u_{t-2}$, then $u_{t-1},u_t$ are at distance $1,2$ from $z$, while $r'\ge1$ ($G'$ contains the cycle $C$). Thus in all cases $r(G)\le r'+1$.
+
+\textbf{Change of $R$.} The two deleted edges contribute the weights $\frac12$ and $\frac1{\sqrt2}$; at the same time the degree of $u_{t-2}$ drops from $2$ to $1$, so the weight of the edge $u_{t-3}u_{t-2}$ rises from $\frac12$ to $\frac1{\sqrt2}$ (if $t\ge4$), or the weight of $xu_1$ rises from $\frac1{\sqrt{2d_x}}$ to $\frac1{\sqrt{d_x}}$ (if $t=3$). Hence
+\[
+R(G)-R(G')=
+\begin{cases}
+\dfrac12+\dfrac1{\sqrt2}-\Bigl(\dfrac1{\sqrt2}-\dfrac12\Bigr)=1, & t\ge4,\\[2mm]
+\dfrac12+\dfrac1{\sqrt2}-\dfrac{1-\frac1{\sqrt2}}{\sqrt{d_x}}\ \ge\ \dfrac12+\dfrac1{\sqrt2}-\dfrac{1-\frac1{\sqrt2}}{\sqrt3}\approx1.038\ >\ 1, & t=3.
+\end{cases}
+\]
+Thus $R(G')-r(G')\le\bigl(R(G)-1\bigr)-\bigl(r(G)-1\bigr)=R(G)-r(G)<0$, i.e.\ $G'$ is a counterexample with fewer vertices ($G'$ contains $C$ and is not a path), a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of (ii)]
+Suppose there are two pendant paths of length $2$ attached at $x$ and $y$, say $xm_1\ell_1$ and $ym_2\ell_2$. Let $G'=G-\{\ell_1,\ell_2\}$.
+
+\textbf{Change of the radius.} Let $z$ be a centre of $G'$, $r'=r(G')$. Every vertex of $G'$ is at distance $\le r'$ from $z$, and the two deleted vertices are at distance $\le r'+1$ from $z$; hence $r(G)\le r'+1$.
+
+\textbf{Change of $R$.} When the vertex $\ell$ of a pendant path $x$--$m$--$\ell$ is deleted, the weight of the edge $xm$ rises from $\frac1{\sqrt{2d_x}}$ to $\frac1{\sqrt{d_x}}$, while the weight $\frac1{\sqrt2}$ of the edge $m\ell$ disappears. Thus the net loss caused by one pendant path is
+\[
+\frac1{\sqrt2}-\frac{1-\frac1{\sqrt2}}{\sqrt{d_x}}\ \ge\ \frac1{\sqrt2}-\frac{1-\frac1{\sqrt2}}{\sqrt3}\ >\ \frac12.
+\]
+The two paths together give $>1$. Hence $R(G')-r(G')\le R(G)-1-(r(G)-1)=R(G)-r(G)<0$, i.e.\ $G'$ is a counterexample with fewer vertices ($G'$ contains $C$, and is not a path), a contradiction.
+\end{proof}
+
+\subsection*{3.7 $G$ has at least one pendant path}
+
+\medskip
+\noindent\textbf{Lemma 3.7.} \emph{$G$ contains a bridge, hence a pendant path.}
+
+\begin{proof}
+Suppose $G$ has no bridge. Take an edge $e=uv$ whose weight $w_e$ is maximum. For $x\in\{u,v\}$, the sum of the weights of the remaining edges at $x$ is $\le(d(x)-1)w_e$. After deleting $e$, the weights of the remaining edges at $x$ are multiplied by $1+\alpha(d(x))$, where $\alpha(d)=\sqrt{d/(d-1)}-1$; hence
+\[
+R(G-e)-R(G)\ \le\ w_e\bigl[g(d_u)+g(d_v)-1\bigr],
+\qquad g(d)=(d-1)\alpha(d)=\frac{\sqrt{d-1}}{\sqrt d+\sqrt{d-1}}<\frac12 .
+\]
+Thus $R(G-e)<R(G)$, whereas Fact 3.1.3 gives $R(G-e)>R(G)$, a contradiction.
+\end{proof}
+
+\subsection*{3.8 Deletion of a core edge}
+
+\medskip
+\noindent\textbf{Lemma 3.8.} \emph{For every $e\in E(C)$, $R(G-e)>R(G)$.}
+
+\begin{proof}
+By Corollary 3.3.1, $e$ is not a bridge and $G-e$ is connected; the claim follows from Fact 3.1.3.
+\end{proof}
+
+\subsection*{3.9 Every vertex of the core has degree at least 3}
+
+\medskip
+\noindent\textbf{Lemma 3.9.} \emph{For every $x\in V(C)$, $d_x=d_G(x)\ge3$.}
+
+\begin{proof}
+Write $d_x=d_G(x)$ and $h_x=d_C(x)$. By Lemma 3.6, at most one pendant path is attached at a core vertex, so $d_x=h_x+\mathbf 1_{x\in\mathcal A}$.
+
+Suppose for contradiction that $d_v=2$, where $v\in C$. Since $\delta(C)\ge2$, both neighbours $u,w$ of $v$ lie in $C$. Assume $d_u\le d_w$, put $e=uv$, and $w_e=\frac1{\sqrt{2d_u}}$. Call the \emph{relative weight} of an edge its weight divided by the weight of $uv$.
+
+\textbf{At $v$.} After deleting $e$, the weight of $vw$ is multiplied by $\sqrt2$, and $w_{vw}=\frac1{\sqrt{2d_w}}\le w_e$, so the relative-weight increase at $v$ is $\le\sqrt2-1$.
+
+\textbf{At $u$.} After deleting $e$, the weights of the remaining edges at $u$ are all multiplied by $1+\alpha(d_u)$, where $\alpha(d)=\sqrt{d/(d-1)}-1$.
+
+\begin{itemize}\itemsep2pt
+\item The other neighbours $z$ of $u$ in $C$ satisfy $d_z\ge2$, hence $w_{uz}=\frac1{\sqrt{d_ud_z}}\le\frac1{\sqrt{2d_u}}=w_e$; there are $h_u-1$ such edges, with total relative weight $\le h_u-1$.
+\item If $u\in\mathcal A$, there is also a unique external edge, whose possible relative weights are
+\[
+\frac{1/\sqrt{d_u}}{1/\sqrt{2d_u}}=\sqrt2\quad(\ell_x=1),\qquad
+\frac{1/\sqrt{2d_u}}{1/\sqrt{2d_u}}=1\quad(\ell_x=2).
+\]
+\end{itemize}
+
+Write $\mathcal A^{(i)}$ for the set of attachment points of pendant paths of length $i$, and put $g(d)=(d-1)\alpha(d)$. If $r_u$ denotes an upper bound for the sum of the relative weights of the edges at $u$ other than $uv$, then
+\[
+r_u\le
+\begin{cases}
+d_u-1, & u\notin\mathcal A\ \text{or}\ u\in\mathcal A^{(2)},\\[1mm]
+d_u-2+\sqrt2, & u\in\mathcal A^{(1)} .
+\end{cases}
+\]
+Hence the relative-weight increase at $u$ is $\le\alpha(d_u)r_u$, i.e.\ $\le g(d_u)$ or $g(d_u)+(\sqrt2-1)\alpha(d_u)$.
+
+Adding the relative-weight increase $\le\sqrt2-1$ at $v$, the total relative increase is $\le(\sqrt2-1)+\alpha(d_u)r_u$. We distinguish cases (put $d=d_u\ge2$; recall $g(d)<\tfrac12$ and that $\alpha$ is decreasing):
+
+\begin{itemize}\itemsep2pt
+\item $d=2$: $h_u=2=d_u$, so $u\notin\mathcal A$. Total relative-weight increase $\le2(\sqrt2-1)\approx0.8284$.
+\item $d=3$, $u\notin\mathcal A$ or $u\in\mathcal A^{(2)}$: total $\le(\sqrt2-1)+g(3)\approx0.8637$.
+\item $d=3$, $u\in\mathcal A^{(1)}$: total $\le(\sqrt2-1)+(1+\sqrt2)\alpha(3)\approx0.9568$.
+\item $d\ge4$, $u\notin\mathcal A$ or $u\in\mathcal A^{(2)}$: total $<(\sqrt2-1)+\tfrac12\approx0.9142$.
+\item $d\ge4$, $u\in\mathcal A^{(1)}$: total $<(\sqrt2-1)+\tfrac12+(\sqrt2-1)\alpha(4)\approx0.9783$.
+\end{itemize}
+
+In every case the total relative increase is $<1$; taking $uv$ itself into account gives $R(G-e)-R(G)<0$, contradicting Lemma 3.8.
+\end{proof}
+
+\subsection*{3.10 Summary of the structure}
+
+Put
+\[
+h_x=d_C(x)\ (x\in C),\qquad M=\max_{x\in C}h_x,\qquad D=M+1.
+\]
+Then:
+
+\begin{enumerate}\itemsep2pt
+\item $G=C\cup(\text{pendant paths})$; $C$ is connected and bridgeless, $\delta(C)\ge2$; the pendant paths are paths whose attachment points are distinct;
+\item every pendant path has length $\ell_x\in\{1,2\}$, at most one satisfies $\ell_x=2$, and there is at least one pendant path;
+\item for every $x\in C$: $3\le d_x=h_x+\mathbf 1_{x\in\mathcal A}\le M+1=D$.
+\end{enumerate}
+
+\section*{4. Spanning trees of the core and its radius}
+
+\subsection*{4.1 The leaf lemma}
+
+\medskip
+\noindent\textbf{Lemma 4.1.} \emph{Let $H$ be connected, $|V(H)|\ge2$, and $\Delta=\Delta(H)$. Then $H$ has a spanning tree with at least $\Delta$ leaves.}
+
+\begin{proof}
+Let $x\in V(H)$ satisfy $d_H(x)=\Delta$. Take a breadth-first search spanning tree $T$ of $H$ rooted at $x$. The children of $x$ in $T$ are precisely the $\Delta$ neighbours of $x$. For each child $c$ of $x$, the subtree $T_c$ rooted at $c$ contains a vertex without children (take a vertex of maximum depth in $T_c$); such a vertex is not the root and has degree $1$ in $T$, so it is a leaf of $T$. The subtrees $T_c$, $c$ a child of $x$, are pairwise vertex-disjoint. Hence $T$ has at least $\Delta$ leaves.
+\end{proof}
+
+\medskip
+\noindent\textbf{Corollary 4.2.} \emph{Let $H$ be connected, $|V(H)|=k\ge2$, $\rho=r(H)$, $\Delta=\Delta(H)$. Then}
+\[
+2\rho\ \le\ k-\Delta+2 .
+\]
+
+\begin{proof}
+By Lemma 4.1, take a spanning tree $T$ with $L\ge\Delta$ leaves. The endpoints of a longest path of $T$ are leaves, and the other $L-2$ leaves do not lie on it, so
+\[
+\operatorname{diam}(T)\le k-L+1\le k-\Delta+1.
+\]
+Moreover, since $T$ spans $H$, $\dist_T\ge\dist_H$ and hence $\rho\le r(T)$; and the radius of a tree is $\lceil\operatorname{diam}(T)/2\rceil$. Therefore
+\[
+\rho\le r(T)=\lceil \operatorname{diam}(T)/2\rceil\le\frac{k-\Delta+2}2.
+\]
+\end{proof}
+
+Applying Corollary 4.2 to the core $C$ (with $k=|V(C)|$, $\Delta(C)=M$, $r(C)=\rho$) gives
+\begin{equation}
+2\rho\ \le\ k-M+2. \tag{4.1}
+\end{equation}
+
+\section*{5. Six quantities on the core}
+
+\subsection*{5.1 Definitions}
+
+Put $d_x=d_G(x)$. For $x\in C$ let
+\[
+S_x=\sum_{e\ni x,\ e\in E(C)}w_e,\qquad
+I=\sum_{uv\in E(C)}\Bigl(\frac1{\sqrt{d_u}}-\frac1{\sqrt{d_v}}\Bigr)^2=\sum_{uv\in E(C)}I_{uv},
+\]
+\[
+E=\sum_{x\in V(C)}\frac{S_x}{d_x}\ \Bigl(=\sum_{uv\in E(C)}w_{uv}\Bigl(\frac1{d_u}+\frac1{d_v}\Bigr)=\sum_{uv\in E(C)}E_{uv}\Bigr),
+\qquad
+U=\sum_{x\in\mathcal A}\alpha(d_x)\,S_x,
+\]
+where $w_e=\frac1{\sqrt{d_ud_v}}$ and $\alpha(d)=\sqrt{d/(d-1)}-1$. For $x\in\mathcal A$, let $B_x$ be the weight of the first edge of the pendant path at $x$: $B_x=\frac1{\sqrt{d_x}}$ if $\ell_x=1$, and $B_x=\frac1{\sqrt{2d_x}}$ if $\ell_x=2$. Put $\ell=|\mathcal A^{(2)}|$, and finally
+\[
+J=\sum_{x\in\mathcal A}\Bigl(2B_x-\frac1{d_x}\Bigr)+\sqrt2\,\ell .
+\]
+
+\subsection*{5.2 An identity}
+
+\medskip
+\noindent\textbf{Lemma 5.1.} \emph{Under the structure of \S3.10,}
+\[
+2R=k-I+J.
+\]
+
+\begin{proof}
+For a graph without isolated vertices, the identity
+\[
+2R=\sum_{uv\in E}\Bigl(\frac1{d_u}+\frac1{d_v}\Bigr)-\sum_{uv\in E}\Bigl(\frac1{\sqrt{d_u}}-\frac1{\sqrt{d_v}}\Bigr)^2
+=n-\sum_{uv\in E}\Bigl(\frac1{\sqrt{d_u}}-\frac1{\sqrt{d_v}}\Bigr)^2
+\]
+holds. In $G$, $n=k+|\mathcal A|+\ell$ (each path of length $1$ adds one vertex, each path of length $2$ adds two). The square sum on the right splits into three parts: the core edges (contribution $I$), the paths of length $1$ ($x$ and its leaf $y$, $d_y=1$):
+\[
+\Bigl(\frac1{\sqrt{d_x}}-1\Bigr)^2,
+\]
+and the paths of length $2$ ($x$--$m$--$y$, $d_m=2,d_y=1$):
+\[
+\Bigl(\frac1{\sqrt{d_x}}-\frac1{\sqrt2}\Bigr)^2+\Bigl(\frac1{\sqrt2}-1\Bigr)^2 .
+\]
+For $x\in\mathcal A^{(1)}$,
+\[
+1-\Bigl(\frac1{\sqrt{d_x}}-1\Bigr)^2=\frac2{\sqrt{d_x}}-\frac1{d_x}=2B_x-\frac1{d_x}.
+\]
+For $x\in\mathcal A^{(2)}$,
+\[
+2-\Bigl[\Bigl(\frac1{\sqrt{d_x}}-\frac1{\sqrt2}\Bigr)^2+\Bigl(\frac1{\sqrt2}-1\Bigr)^2\Bigr]
+=\sqrt2+\frac{\sqrt2}{\sqrt{d_x}}-\frac1{d_x}
+=\Bigl(2B_x-\frac1{d_x}\Bigr)+\sqrt2 .
+\]
+Summing term by term gives
+\[
+\begin{aligned}
+2R&=k+|\mathcal A|+\ell-I-\sum_{x\in\mathcal A^{(1)}}\Bigl(\frac1{\sqrt{d_x}}-1\Bigr)^2
+-\sum_{\ell_x=2}\Bigl[\Bigl(\frac1{\sqrt{d_x}}-\frac1{\sqrt2}\Bigr)^2+\Bigl(\frac1{\sqrt2}-1\Bigr)^2\Bigr] \\
+&=k-I+\sum_{x\in\mathcal A^{(1)}}\Bigl[1-\Bigl(\frac1{\sqrt{d_x}}-1\Bigr)^2\Bigr]
++\sum_{\ell_x=2}\Bigl[2-\Bigl(\frac1{\sqrt{d_x}}-\frac1{\sqrt2}\Bigr)^2-\Bigl(\frac1{\sqrt2}-1\Bigr)^2\Bigr] \\
+&=k-I+\sum_{x\in\mathcal A}\Bigl(2B_x-\frac1{d_x}\Bigr)+\sqrt2\,\ell \\
+&=k-I+J.
+\end{aligned}
+\]
+\end{proof}
+
+\medskip
+\noindent\textbf{Proposition 5.2.} \emph{For every $x$, $2B_x-\frac1{d_x}>0$; hence $J>0$.}
+
+\begin{proof}
+For $\ell_x=1$: $\frac2{\sqrt{d}}-\frac1d>0$. For $\ell_x=2$: $\frac{\sqrt2}{\sqrt d}-\frac1d>0$. Thus every summand of $J$ is positive, so $J>0$.
+\end{proof}
+
+\subsection*{5.3 The single-edge ratio}
+
+\medskip
+\noindent\textbf{Lemma 5.3.} \emph{For $e\in E(C)$,}
+\[
+\frac{I_e}{E_e}=\frac{\sqrt{ac}\,(\sqrt a-\sqrt c)^2}{a+c}\ \le\ \min\Bigl\{\frac{4D}{27},\ \frac{(\sqrt D-\sqrt3)^2}2\Bigr\},
+\]
+\emph{where $I_e=\bigl(\frac1{\sqrt a}-\frac1{\sqrt c}\bigr)^2$ and $E_e=\frac1{\sqrt{ac}}\bigl(\frac1a+\frac1c\bigr)$.}
+
+\begin{proof}
+Let $a,c$ be the degrees of the endpoints of $e$; assume $c\le a$. By \S3.10(3), $3\le c\le a\le D$. Then
+\[
+I_e=\bigl(\frac1{\sqrt a}-\frac1{\sqrt c}\bigr)^2,\quad E_e=\frac1{\sqrt{ac}}\bigl(\frac1a+\frac1c\bigr),
+\]
+and division gives
+\[
+\frac{I_e}{E_e}=\frac{\sqrt{ac}\,(\sqrt a-\sqrt c)^2}{a+c}.
+\]
+Let $t=\sqrt{c/a}\in(0,1]$. Then
+\[
+\frac{I_e}{E_e}=a\cdot\frac{t(1-t)^2}{1+t^2}\le a\cdot t(1-t)^2\le D\cdot\max_{t\in[0,1]}t(1-t)^2=D\cdot\frac4{27}.
+\]
+On the other hand $\frac{\sqrt{ac}}{a+c}\le\frac12$, so
+\[
+\frac{I_e}{E_e}\le\frac12(\sqrt a-\sqrt c)^2\le\frac12(\sqrt D-\sqrt3)^2.
+\]
+\end{proof}
+
+\section*{6. The upper bound for $I$}
+
+\subsection*{6.1 The inequality}
+
+\medskip
+\noindent\textbf{Lemma 6.1.}
+\begin{equation}
+E\ <\ 4\sum_{x\in\mathcal A}B_x-8U. \tag{6.1}
+\end{equation}
+
+\begin{proof}
+Fix $e=uv\in E(C)$. After deleting $e$, the degrees $d_u,d_v$ each drop by $1$, and the weights of the remaining edges at $u,v$ are multiplied by $1+\alpha(d_u),1+\alpha(d_v)$. Hence
+\[
+R(G-e)-R(G)=\alpha(d_u)\bigl(S_u+B_u-w_e\bigr)+\alpha(d_v)\bigl(S_v+B_v-w_e\bigr)-w_e,
+\]
+where $B_u=0$ when $u\notin\mathcal A$. By Lemma 3.8, $R(G-e)-R(G)>0$. Summing over $e\in E(C)$ and noting that every $u\in V(C)$ belongs to $h_u$ core edges:
+\[
+\begin{aligned}
+0&<\sum_{e\in E(C)}\Bigl[\alpha(d_u)(S_u+B_u)+\alpha(d_v)(S_v+B_v)\Bigr]-\sum_{e\in E(C)}\bigl(\alpha(d_u)+\alpha(d_v)\bigr)w_e-\sum_{e\in E(C)}w_e\\
+&=\sum_{u\in V(C)}h_u\alpha(d_u)(S_u+B_u)-\sum_{u\in V(C)}\alpha(d_u)S_u-\frac12\sum_{u\in V(C)}S_u .
+\end{aligned}
+\]
+Rearranging yields
+\[
+\sum_{u\in V(C)}\alpha(d_u)\bigl[(h_u-1)S_u+h_uB_u\bigr]>\frac12\sum_{u\in V(C)}S_u ,
+\]
+i.e.
+\begin{equation}
+\sum_{u\in V(C)}\Bigl[\frac12-(h_u-1)\alpha(d_u)\Bigr]S_u\ <\ \sum_{u\in\mathcal A}h_u\alpha(d_u)B_u=\sum_{x\in\mathcal A}g(d_x)B_x .
+\tag{6.2}
+\end{equation}
+For $x\in\mathcal A$, $h_x=d_x-1$, so $\frac12-(h_x-1)\alpha(d_x)=\frac12-g(d_x)+\alpha(d_x)$; for $x\notin\mathcal A$, $h_x=d_x$, and $\frac12-(h_x-1)\alpha(d_x)=\frac12-g(d_x)$. Moreover
+\[
+\frac12-g(d)=\frac12-\bigl(\sqrt{d(d-1)}-(d-1)\bigr)
+=\frac{1}{2\bigl(\sqrt d+\sqrt{d-1}\bigr)^2}\ >\ \frac1{8d}.
+\]
+Substituting into (6.2),
+\[
+\frac18E+U\ <\ \sum_{x\in\mathcal A}g(d_x)B_x\ \le\ \frac12\sum_{x\in\mathcal A}B_x .
+\]
+Multiplying by $8$ proves (6.1).
+\end{proof}
+
+\subsection*{6.2 $L<1$ and $E<4$}
+
+Let $G^\ast$ be the graph obtained from $G$ by deleting, from each pendant path, the vertex farthest from the core. Then $G^\ast$ is connected, contains the cycle $C$, and has fewer vertices; hence by the minimality of $G$,
+\[
+R(G^\ast)\ge r(G^\ast).
+\]
+Since every deleted vertex is a leaf of $G$ (degree $1$), a shortest path between two retained vertices avoids them; thus distances between retained vertices are the same in $G$ and $G^\ast$. Let $z$ be a centre of $G^\ast$: for every retained vertex $w$ we have $\dist_G(z,w)=\dist_{G^\ast}(z,w)\le r(G^\ast)$, while for a deleted vertex $\lambda$ with retained neighbour $m$ we have $\dist_G(z,\lambda)\le\dist_G(z,m)+1\le r(G^\ast)+1$. Hence $\ecc_G(z)\le r(G^\ast)+1$, i.e.
+\[
+r(G)\le r(G^\ast)+1 .
+\]
+Therefore we can define
+\begin{equation}
+L=R(G)-R(G^\ast)<1. \tag{6.3}
+\end{equation}
+
+\medskip
+\noindent\textbf{Lemma 6.2.} \emph{$L\ \ge\ \sum_{x\in\mathcal A}B_x-2U$.}
+
+\begin{proof}
+From $G$ to $G^\ast$, only the weights of the external edges and the core edges change.
+
+\textbf{Core edges.} Only attachment points of length-$1$ paths decrease their degree by $1$; set $a_z=\mathbf 1_{z\in\mathcal A^{(1)}}$. The weight of a core edge $xy$ changes from $w_{xy}=(\sqrt{d_xd_y})^{-1}$ to $(\sqrt{(d_x-a_x)(d_y-a_y)})^{-1}$, so its weight increases by
+\[
+\bigl[(1+a_x\alpha_x)(1+a_y\alpha_y)-1\bigr]w_{xy}=a_x\alpha_xw_{xy}+a_y\alpha_yw_{xy}+a_xa_y\alpha_x\alpha_yw_{xy}.
+\]
+Summing over all core edges, the total increase is
+\[
+\begin{aligned}
+K_0&=\sum_{x\in\mathcal A^{(1)}}\alpha_xS_x+\sum_{\substack{xy\in E(C)\\x,y\in\mathcal A^{(1)}}}w_{xy}\alpha_x\alpha_y\\
+&\le\sum_{x\in\mathcal A^{(1)}}\alpha_xS_x+\sum_{\substack{xy\in E(C)\\x,y\in\mathcal A^{(1)}}}w_{xy}\alpha_x \\
+&\le\sum_{x\in\mathcal A^{(1)}}\alpha_xS_x+\sum_{x\in\mathcal A^{(1)}}\sum_{y\in N_C(x)}w_{xy}\alpha_x \\
+&=2\sum_{x\in\mathcal A^{(1)}}\alpha_xS_x \\
+&=2U.
+\end{aligned}
+\]
+
+\textbf{Edges outside the core.} A path of length $1$ is deleted, contributing the loss $B_x=\frac1{\sqrt{d_x}}$; for a path of length $2$ the loss is
+\[
+\Bigl(\frac1{\sqrt{2d_x}}+\frac1{\sqrt2}\Bigr)-\frac1{\sqrt{d_x}}
+=\frac1{\sqrt2}-\frac{1-\frac1{\sqrt2}}{\sqrt{d_x}}\ \ge\ \frac1{\sqrt{2d_x}}=B_x.
+\]
+Hence $L\ge\sum_{x\in\mathcal A}B_x-2U$.
+\end{proof}
+
+\medskip
+\noindent\textbf{Corollary 6.3.}
+\begin{equation}
+E\ <\ 4\sum_{x\in\mathcal A}B_x-8U\ \le\ 4L\ <\ 4 \tag{6.4}
+\end{equation}
+
+\noindent\textbf{Corollary 6.4.}
+\begin{equation}
+I\ \le\ \max_e\frac{I_e}{E_e}\cdot E\ <\ \min\Bigl\{\frac{16D}{27},\ 2(\sqrt D-\sqrt3)^2\Bigr\} \tag{6.5}
+\end{equation}
+
+\section*{7. The lower bound for $I$}
+
+\subsection*{7.1 Definition and bounds for $b$}
+
+Put $\rho=r(C)$ and $b=r(G)-\rho$.
+
+By Corollary 3.3.2, $\ecc_G(x)\ge\ecc_C(x)\ge\rho$ for $x\in V(C)$. If $z$ lies on a pendant path attached at $x\in V(C)$, choose $u\in V(C)$ with $\dist_C(x,u)=\ecc_C(x)\ge\rho$; since the pendant path meets the core only at $x$,
+\[
+\dist_G(z,u)=\dist_G(z,x)+\dist_C(x,u)\ge1+\rho,
+\]
+so $\ecc_G(z)\ge\rho+1\ge\rho$. Hence $r(G)\ge\rho$, i.e.\ $b\ge0$.
+
+\medskip
+\noindent\textbf{Lemma 7.1.}
+(i) $b\le2$;
+(ii) if all pendant paths have length $1$, then $b\le1$;
+(iii) if there is only one pendant path and it has length $2$, then $b\le1$.
+
+\begin{proof}[Proof of (i)]
+Take a centre $x_0$ of $C$, so $\ecc_C(x_0)=\rho$. Every vertex of $C$ is at distance $\le\rho$ from $x_0$, and every vertex on a pendant path is at distance $\le\rho+2$ from $x_0$. Hence $r(G)\le\rho+2$.
+\end{proof}
+
+\begin{proof}[Proof of (ii)]
+Take a centre $x_0$ of $C$ with $\ecc_C(x_0)=\rho$. Every vertex on a pendant path is at distance $\le\rho+1$ from $x_0$, hence $b\le1$.
+\end{proof}
+
+\begin{proof}[Proof of (iii)]
+Take a centre $x_0$ of $C$ with $\ecc_C(x_0)=\rho$, and let the unique length-$2$ pendant path be $y$--$m$--$\ell$. If $x_0\ne y$, let $z$ be the neighbour of $x_0$ on a shortest path from $x_0$ to $y$; then every vertex of $G$ is at distance $\le1+\rho$ from $z$, so $r(G)\le\rho+1$. If $x_0=y$, then every vertex of $G$ is at distance $\le1+\rho$ from $y$, so again $r(G)\le\rho+1$.
+\end{proof}
+
+\subsection*{7.2 The lower bound}
+
+By Lemma 5.1, (4.1) and $r(G)=\rho+b$,
+\[
+2R(G)=k-I+J<2r(G)=2\rho+2b\le k-M+2+2b,
+\]
+i.e.
+\begin{equation}
+I\ >\ M-2-2b+J. \tag{7.1}
+\end{equation}
+
+\medskip
+\noindent\textbf{Corollary 7.2.} \emph{$I>M-5$.}
+
+\begin{proof}
+If $\ell=0$, then $b\le1$ by Lemma 7.1(i), so $I>M-4>M-5$. If $\ell=1$, then $J\ge\sqrt2$ and $b\le2$, so $I>M-6+\sqrt2>M-5$.
+\end{proof}
+
+\section*{8. The final case analysis}
+
+Recall $\Delta(C)=M$.
+
+\subsection*{8.1 $M\le3$}
+
+Then $\Delta(G)\le4$, contradicting (K2).
+
+\subsection*{8.2 $M\ge14$}
+
+Then $16(M+1)/27\le M-5$ is equivalent to $11M\ge151$, which holds for $M\ge14$. By (6.5) and Corollary 7.2,
+\[
+I\ >\ M-5\ \ge\ \frac{16(M+1)}{27}>I,
+\]
+a contradiction.
+
+\subsection*{8.3 $4\le M\le13$}
+
+Here $D=M+1\le14$. We distinguish two cases according to Lemma 7.1.
+
+\textbf{Case (a): there is no path of length $2$, or there is only one pendant path and it has length $2$.} Then $b\le1$.
+
+If $\ell=0$, then $\mathcal A\ne\varnothing$ and $\frac2{\sqrt d}-\frac1d$ is decreasing for $d\ge2$, so
+\[
+J=\sum_{x\in\mathcal A}\Bigl(\frac2{\sqrt{d_x}}-\frac1{d_x}\Bigr)\ \ge\ \frac2{\sqrt D}-\frac1D.
+\]
+If there is only one path of length $2$, then $J\ge\sqrt2>\frac2{\sqrt D}-\frac1D$. Hence, by (7.1),
+\begin{equation}
+I>M-4+\frac2{\sqrt D}-\frac1D. \tag{8.2}
+\end{equation}
+
+\textbf{Case (b): there are paths of both lengths $2$ and $1$.} Then $b\le2$, and $\frac2{\sqrt d}-\frac1d$ and $\frac{\sqrt2}{\sqrt d}-\frac1d$ are decreasing for $d\ge3$, so
+\[
+J\ \ge\ \sqrt2+\Bigl(\frac2{\sqrt D}-\frac1D\Bigr)+\Bigl(\frac{\sqrt2}{\sqrt D}-\frac1D\Bigr).
+\]
+By (7.1),
+\begin{equation}
+I>M-6+\sqrt2+\frac{2+\sqrt2}{\sqrt D}-\frac2D. \tag{8.3}
+\end{equation}
+
+Recalling $D=M+1$,
+\[
+I>\min\Bigl\{D-5+\frac2{\sqrt D}-\frac1D,\quad D-7+\sqrt2+\frac{2+\sqrt2}{\sqrt D}-\frac2D\Bigr\}.
+\]
+Consequently,
+\[
+2(\sqrt D-\sqrt3)^2>\min\Bigl\{D-5+\frac2{\sqrt D}-\frac1D,\quad D-7+\sqrt2+\frac{2+\sqrt2}{\sqrt D}-\frac2D\Bigr\}.
+\]
+A direct check shows that this inequality fails for every integer $D$ with $5\le D\le14$. This contradiction completes the case analysis.
+
+
+
+\subsection*{8.4 Conclusion}
+
+Now every possible value of $M$ is excluded: $M\le3$ contradicts 8.1, $M\ge14$ is excluded by 8.2, and $4\le M\le13$ is excluded by 8.3. Hence no counterexample exists, and the theorem follows.
+
+\section*{9. The exceptional family}
+
+\begin{itemize}\itemsep2pt
+\item If $G=P_1$, then $R=r=0$.
+\item If $G=P_2$, then $R=r=1$.
+\item If $G=P_{2j}$ with $j\ge2$: $2j-3$ edges have weight $\frac12$ and the two end edges have weight $\frac1{\sqrt2}$, so $R=j+\sqrt2-\frac32$; moreover $r(P_{2j})=j$. Hence $R<r$.
+\item In all other cases (connected, not an even-order path), \S\S3--8 show that no counterexample exists, so $R\ge r$.
+\end{itemize}
+
+This completes the proof of the theorem.
+
+\section*{Acknowledgements}
+
+The authors thank the anonymous referee for a careful reading of the manuscript and for helpful suggestions that improved the presentation.
+
+\section*{Funding}
+
+This research received no external funding.
+
+\section*{Conflict of interest}
+
+The authors declare that they have no conflicts of interest.
+
+\section*{Data availability}
+
+No data sets were generated or analysed in this work.
+
+\section*{Use of AI tools}
+
+Generative AI tools were used in the preparation of this manuscript. Specifically, AI helped with the proofs of the lemmas in Sections 3.1, 3.3, 3.6, 3.7, 3.8, 3.9, 3.10, 5.x and 6.x. All AI-generated text has been carefully checked, verified and revised by the human authors. The authors take full responsibility for the correctness and completeness of all content in this paper.
+
+\begin{thebibliography}{9}
+
+\bibitem{cap} G. Caporossi, P. Hansen. Variable neighborhood search for extremal graphs 1: The AutoGraphiX system. \emph{Discrete Math.} 212 (2000), 29--44.
+
+\bibitem{dtz} H. Deng, Z. Tang, J. Zhang. On a conjecture of Randi\'c index and graph radius. \emph{Filomat} 29 (2015), 1369--1375; arXiv:1210.2543.
+
+\bibitem{cps} M. Cygan, M. Pilipczuk, R. \v{S}krekovski. On the inequality between radius and Randi\'c index for graphs. \emph{MATCH Commun. Math. Comput. Chem.} 67 (2012), 451--466.
+
+\bibitem{yl} Y. Yang, L. Lu. The Randi\'c index and the diameter of graphs. \emph{Discrete Math.} 311 (2011), 1333--1343; arXiv:1104.0426.
+
+\bibitem{be} B. Bollob\'as, P. Erd\H{o}s. Graphs of extremal weights. \emph{Ars Combin.} 50 (1998), 225--233.
+
+\end{thebibliography}
+
+\end{document}
