@@ -21,3 +21,5 @@ Please see the screen recording and the original file in the repository.
 The screen recording is unedited. 
 
 The original proof file was exported without modifying its contents.
+
+These two files are in "More".
